@@ -24,3 +24,9 @@ Primary identification provider candidate. Repo: github.com/libretro/libretro-da
 ## Status
 - KNOWN GOOD: repo, license, coverage for all 5 platforms, hash fields (crc/md5/sha1), update path (git/raw).
 - UNKNOWN / REQUIRES TESTING (Phase 3): exact rdb binary format fields; dat-vs-rdb parse decision; Pokémon title coverage/region entries quality (e.g. "Pokemon - Emerald Version" entries with regional variants).
+## Phase 3 verified operational facts (2026-08-17)
+- DAT fetch URL: raw.githubusercontent.com/libretro/libretro-database/master/metadat/no-intro/<name>.dat (repo dir is literally named 'metadat' - typo in upstream). GBA DAT: 'Nintendo - Game Boy Advance.dat', 1,014,501 bytes, version stamp 2026.08.01, 3,692 game entries.
+- clrmamepro format details (parser-proof): 'game (' block opens, 'name "..."' on its OWN line, rom line = 'rom ( name "..." size N crc X md5 Y sha1 Z serial "..." )' - serial field may follow sha1; block closes with ')' alone. Handle non-XML; regex/line parsing is correct; XML parsing is wrong.
+- Provider pattern (verified): SHA1-only index; name mapping is whole-token + marker-gated ('POKEMON'/'POCKET' token required) + ordered specific-first (ULTRA SUN before SUN, BLACK 2 before BLACK, OMEGA RUBY before RUBY) + spinoff negative filter (MYSTERY/PINBALL/BOX/CAMPAIGN/MANAPHY/RANGER/TROZEI). Single-letter keys can only match as whole tokens.
+- 23 GBA DAT titles map to canonical ids (all mainline GBA Pokemon across regions/revisions, incl. JP 'Pocket Monsters' naming and (Rev N) revisions).
+- Implementation: src/Pokedexus.Providers/Libretro/; harness: tools/IdentificationCheck (14 checks).
