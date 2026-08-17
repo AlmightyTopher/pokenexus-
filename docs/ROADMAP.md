@@ -7,11 +7,9 @@ Gate discipline: every phase ends with verified output, evidence, documentation,
 
 ---
 
-## Phase 0 — Research & foundation (CURRENT)
+## Phase 0 — Research & foundation (COMPLETE)
 
-**Done:** repo scaffold, git init, docs, knowledge-base structure, environment record.
-
-**In progress:** authoritative research (see `docs/RESEARCH_LOG.md` and `knowledge/`):
+**Done:** repo scaffold, git init, docs, knowledge-base structure, environment record, authoritative research (see `docs/RESEARCH_LOG.md` and `knowledge/`), exit gate met.
 
 - .NET 10 LTS self-contained Windows deployment
 - WPF
@@ -27,7 +25,7 @@ Gate discipline: every phase ends with verified output, evidence, documentation,
 
 **Exit gate:** every topic has: what we need, official source, current version/date, license, integration method, known risks, working examples, known failures, open questions. Research log + knowledge files updated. Compatibility matrix seeded.
 
-## Phase 1 — Distribution vertical slice
+## Phase 1 — Distribution vertical slice (COMPLETE)
 
 Smallest executable proof that the distribution/update architecture works:
 
@@ -40,11 +38,13 @@ Ugly UI acceptable. No carousel, no emulator, no Pokémon.
 
 **Exit gate:** real 0.1.0 → 0.1.1 transition with persistent state survival evidence.
 
-## Phase 2 — Core data model
+## Phase 2 — Core data model (COMPLETE)
 
 Minimal: canonical game ID, platform, ROM association, application state, provider definitions, dependency states, emulator registry. No giant metadata database.
 
-## Phase 3 — One ROM identification path
+Evidence: `docs/PHASE2_REPORT.md`, `src/Pokedexus.Core/`, `tools/DataModelCheck` (18/18 checks).
+
+## Phase 3 — One ROM identification path (CURRENT)
 
 One test artifact: file → hash → provider/database lookup → canonical identity. Evidence captured. No library-wide expansion.
 
