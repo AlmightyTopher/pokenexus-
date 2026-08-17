@@ -1,0 +1,18 @@
+<Window x:Class="Pokedexus.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pokedexus Phase 1 Proof" Height="300" Width="520">
+    <StackPanel Margin="16" VerticalAlignment="Center">
+        <TextBlock x:Name="VersionText" FontSize="16" Margin="0,0,0,8" />
+        <TextBlock x:Name="LaunchCountText" FontSize="14" Margin="0,0,0,12" />
+        <DockPanel Margin="0,0,0,8">
+            <TextBlock Text="Feed path:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox x:Name="FeedBox" Text="D:\Pokedexus\feed" />
+        </DockPanel>
+        <StackPanel Orientation="Horizontal">
+            <Button x:Name="CheckButton" Content="Check for updates" Click="CheckButton_Click" Margin="0,0,8,0" Padding="8,4" />
+            <Button x:Name="UpdateButton" Content="Update &amp; Restart" Click="UpdateButton_Click" Padding="8,4" />
+        </StackPanel>
+        <TextBlock x:Name="StatusText" Foreground="Gray" TextWrapping="Wrap" Margin="0,12,0,0" />
+    </StackPanel>
+</Window>

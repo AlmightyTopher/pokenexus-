@@ -36,3 +36,6 @@ local-keys/
 # OS
 Thumbs.db
 .DS_Store
+
+# Local Velopack feed (build output)
+feed/
