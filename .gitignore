@@ -1,0 +1,38 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+
+# Web
+node_modules/
+dist/
+web/Pokedexus.UI/node_modules/
+
+# Build output
+artifacts/
+Release/
+Debug/
+
+# Velopack
+Releases/
+Packages/
+
+# IDE
+.vs/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Local test data / secrets
+*.pfx
+*.p12
+*.snk
+secrets/
+local-keys/
+
+# OS
+Thumbs.db
+.DS_Store
