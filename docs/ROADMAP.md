@@ -79,3 +79,4 @@ Game Boy dialogue engine, verified Pokémon facts, Who's That Pokémon, idle pre
 ## Definition of Distributable (final gate)
 
 See `docs/PRODUCT_SPEC.md` §25. Nothing is "distributable" until the full clean-machine journey works.
+
