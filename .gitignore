@@ -39,3 +39,5 @@ Thumbs.db
 
 # Local Velopack feed (build output)
 feed/
+data/test-roms/
+
