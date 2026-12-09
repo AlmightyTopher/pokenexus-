@@ -8,8 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Pokedexus.Emulators\Pokedexus.Emulators.csproj" />
-    <ProjectReference Include="..\..\src\Pokedexus.Core\Pokedexus.Core.csproj" />
+    <ProjectReference Include="..\..\src\PokeNexus.Emulators\PokeNexus.Emulators.csproj" />
+    <ProjectReference Include="..\..\src\PokeNexus.Core\PokeNexus.Core.csproj" />
   </ItemGroup>
 
 </Project>

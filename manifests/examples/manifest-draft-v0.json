@@ -3,19 +3,19 @@
   "note": "DRAFT — schema deliberately NOT locked (per directive). Shows the shape only: pinned artifact hashes (SHA-256), app version (semver2), feed base, channel."
   ,
   "app": {
-    "id": "com.pokedexus.app",
+    "id": "com.pokenexus.app",
     "version": "0.1.0",
     "channel": "stable",
-    "feedBaseUrl": "https://downloads.example.invalid/pokedexus/"
+    "feedBaseUrl": "https://downloads.example.invalid/pokenexus/"
   },
   "artifacts": [
     {
-      "name": "Pokedexus-0.1.0-full.nupkg",
+      "name": "PokeNexus-0.1.0-full.nupkg",
       "sha256": "<sha256-of-artifact>",
       "sizeBytes": 0
     },
     {
-      "name": "Pokedexus-Setup.exe",
+      "name": "PokeNexus-Setup.exe",
       "sha256": "<sha256-of-artifact>",
       "sizeBytes": 0
     }

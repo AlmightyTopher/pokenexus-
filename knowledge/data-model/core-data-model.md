@@ -1,6 +1,6 @@
 # Core data model — Phase 2 verified (2026-08-17)
 
-All in `src/Pokedexus.Core`, net10.0, zero packages. Proof harness: `tools/DataModelCheck` (18 asserts, exit 0).
+All in `src/PokeNexus.Core`, net10.0, zero packages. Proof harness: `tools/DataModelCheck` (18 asserts, exit 0).
 
 ## The identity rule, concretely
 - `GameId` = lowercase kebab string (`pokemon-emerald`). Every cross-boundary reference uses `GameId`, never free strings. Rejects uppercase, spaces, double dash, trailing dash.

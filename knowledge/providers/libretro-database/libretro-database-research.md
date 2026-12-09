@@ -13,7 +13,7 @@ Primary identification provider candidate. Repo: github.com/libretro/libretro-da
   - GB/GBC/GBA/3DS sourced from No-Intro; DS presence confirmed in rdb listing.
 - **Claim:** Hash identifiers used in records: `rom.crc`, `rom.md5`, `rom.sha1`, plus `rom.serial`, `name`, region/serial metadata. RDB is a read-only small DB ("libretrodb") — format documented in RetroArch libretro-db/README.md.
   - Exact record schema (field names) to be confirmed by inspecting an actual .rdb (cheap deterministic test: run RetroArch's c_converter or parse one file — Phase 3).
-- **Claim:** Update mechanism: repo is git; periodic No-Intro/Redump imports; rdb compile via libretro-super `libretro-build-database.sh` / `c_converter`. For Pokedexus: git-based sync or raw-file download of the 5 rdb files, with our manifest pinning expected hashes of the rdb files.
+- **Claim:** Update mechanism: repo is git; periodic No-Intro/Redump imports; rdb compile via libretro-super `libretro-build-database.sh` / `c_converter`. For PokeNexus: git-based sync or raw-file download of the 5 rdb files, with our manifest pinning expected hashes of the rdb files.
 - **Claim:** License CC BY-SA 4.0 (share-alike). Implication: derived database artifacts must carry attribution + same license; a *separate* compiled/parsed representation derived from it inherits BY-SA obligations. Record in IP review.
 
 ## Known risks
@@ -29,4 +29,4 @@ Primary identification provider candidate. Repo: github.com/libretro/libretro-da
 - clrmamepro format details (parser-proof): 'game (' block opens, 'name "..."' on its OWN line, rom line = 'rom ( name "..." size N crc X md5 Y sha1 Z serial "..." )' - serial field may follow sha1; block closes with ')' alone. Handle non-XML; regex/line parsing is correct; XML parsing is wrong.
 - Provider pattern (verified): SHA1-only index; name mapping is whole-token + marker-gated ('POKEMON'/'POCKET' token required) + ordered specific-first (ULTRA SUN before SUN, BLACK 2 before BLACK, OMEGA RUBY before RUBY) + spinoff negative filter (MYSTERY/PINBALL/BOX/CAMPAIGN/MANAPHY/RANGER/TROZEI). Single-letter keys can only match as whole tokens.
 - 23 GBA DAT titles map to canonical ids (all mainline GBA Pokemon across regions/revisions, incl. JP 'Pocket Monsters' naming and (Rev N) revisions).
-- Implementation: src/Pokedexus.Providers/Libretro/; harness: tools/IdentificationCheck (14 checks).
+- Implementation: src/PokeNexus.Providers/Libretro/; harness: tools/IdentificationCheck (14 checks).

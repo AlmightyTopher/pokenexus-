@@ -4,7 +4,7 @@ Status: COMPLETE (2026-08-17)
 Goal (ROADMAP): minimal core data model — canonical game ID, platform, ROM association, application state, provider definitions, dependency states, emulator registry. No giant metadata database.
 
 ## Exit gate
-All data-model primitives exist in `src/Pokedexus.Core`, serialization/validation/migration proven by `tools/DataModelCheck` (18/18 checks), evidence committed.
+All data-model primitives exist in `src/PokeNexus.Core`, serialization/validation/migration proven by `tools/DataModelCheck` (18/18 checks), evidence committed.
 
 ## What was built (all BCL-only, zero packages)
 

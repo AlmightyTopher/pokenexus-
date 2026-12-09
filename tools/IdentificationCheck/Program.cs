@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
-using Pokedexus.Core;
-using Pokedexus.Providers.Libretro;
+using PokeNexus.Core;
+using PokeNexus.Providers.Libretro;
 
 var failures = new List<string>();
 void Check(bool cond, string name)

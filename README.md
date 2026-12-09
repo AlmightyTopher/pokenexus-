@@ -1,16 +1,16 @@
-# Pokedexus
+# PokeNexus
 
 A polished Pokémon game environment and launcher for Windows 10/11 x64.
 
-Users pick a game from a timeline carousel; Pokedexus identifies the ROM, retrieves only the emulator needed, configures it, launches it, and restores state when the emulator closes. Users never touch emulators, CLI arguments, or metadata providers.
+Users pick a game from a timeline carousel; PokeNexus identifies the ROM, retrieves only the emulator needed, configures it, launches it, and restores state when the emulator closes. Users never touch emulators, CLI arguments, or metadata providers.
 
 **Status: Phase 0 (research & foundation).** Nothing is installed/distributed yet.
 
 ## Key facts
 
 - Native core (.NET 10 / WPF) owns truth; web visual engine (WebView2 + React/Three.js, Viscose-inspired carousel) owns presentation.
-- `Pokedexus-Setup.exe` is a thin signed-manifest bootstrapper; installed app updates via Velopack.
-- Users supply their own legally obtained ROM backups. Pokedexus ships no ROMs and no giant content warehouse.
+- `PokeNexus-Setup.exe` is a thin signed-manifest bootstrapper; installed app updates via Velopack.
+- Users supply their own legally obtained ROM backups. PokeNexus ships no ROMs and no giant content warehouse.
 - Providers (Libretro Database, Libretro Thumbnails, PokéAPI) are replaceable and cache-first; provider outages never block launching configured games.
 - Saves and user data are sacred: never auto-deleted, preserved across updates/reinstalls.
 
@@ -31,7 +31,7 @@ docs/          product + engineering docs
 knowledge/     maintainer knowledge base
 manifests/     deployment manifest schemas + examples
 src/           .NET projects (App, Core, Bootstrap, Providers, Emulators)
-web/           WebView2 frontend (Pokedexus.UI)
+web/           WebView2 frontend (PokeNexus.UI)
 tests/         tests
 tools/         maintainer tools
 ```

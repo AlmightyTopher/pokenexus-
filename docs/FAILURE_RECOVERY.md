@@ -1,4 +1,4 @@
-# Pokedexus — Dependency Model & Failure Recovery
+# PokeNexus — Dependency Model & Failure Recovery
 
 Status: DRAFT v0.1
 Document version: 1
@@ -33,7 +33,7 @@ See `docs/UPDATE_MODEL.md` §2. Candidate installed beside current, capability-c
 
 ## 4. Capability testing
 
-Adapters verify what Pokedexus actually needs:
+Adapters verify what PokeNexus actually needs:
 
 - executable exists
 - binary starts

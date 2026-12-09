@@ -1,4 +1,4 @@
-# Pokedexus — Roadmap
+# PokeNexus — Roadmap
 
 Status: DRAFT v0.1
 Document version: 1
@@ -42,27 +42,41 @@ Ugly UI acceptable. No carousel, no emulator, no Pokémon.
 
 Minimal: canonical game ID, platform, ROM association, application state, provider definitions, dependency states, emulator registry. No giant metadata database.
 
-Evidence: `docs/PHASE2_REPORT.md`, `src/Pokedexus.Core/`, `tools/DataModelCheck` (18/18 checks).
+Evidence: `docs/PHASE2_REPORT.md`, `src/PokeNexus.Core/`, `tools/DataModelCheck` (18/18 checks).
 
-## Phase 3 — One ROM identification path (CURRENT)
+## Phase 3 — One ROM identification path (COMPLETE)
 
 One test artifact: file → hash → provider/database lookup → canonical identity. Evidence captured. No library-wide expansion.
 
-## Phase 4 — One emulator (mGBA)
+Evidence: `docs/PHASE3_REPORT.md`, `src/PokeNexus.Providers/`, `tools/IdentificationCheck` (14/14 checks).
+
+## Phase 4 — One emulator (mGBA) (COMPLETE)
 
 Dependency manifest → retrieve approved mGBA → verify → install/extract → register → capability check → launch one configured GBA game → wait for emulator exit → return successfully. Nothing else.
 
-## Phase 5 — Visual engine
+Evidence: `docs/PHASE4_REPORT.md`, `src/PokeNexus.Emulators/`, `tools/EmulatorCheck` (8 checks + real-game launch).
+
+## Phase 5 — Visual engine (COMPLETE)
 
 Inspect Viscose (license, shaders, ring behavior, dependencies, fonts, sample assets, architecture). Retain/reimplement only what is needed; replace excluded/unlicensed content. Prove: one game appears, focuses, launches, returns, restores focus.
 
-## Phase 6 — Input
+Evidence: `docs/PHASE5_REPORT.md`, `src/PokeNexus.App/` (WebView2 bridge + UI gate), `web/PokeNexus.UI/` (React + Three.js carousel), `tools/UiCheck` (8/8 checks).
+
+## Phase 6 — Input (COMPLETE)
 
 Keyboard, mouse, controller. One deterministic navigation state; no per-input selection state.
 
-## Phase 7 — Library expansion
+Evidence (2026-08-20): mouse drag/scroll/click + keyboard (arrows/Enter) + gamepad (D-pad/left-stick + A to launch) all active simultaneously in the carousel. (No mode-selection toggle — all inputs coexist, which is deliberate.)
+
+## Phase 7 — Library expansion (COMPLETE)
 
 GB → GBC → GBA (mGBA), then DS (melonDS), then 3DS (Azahar). Each emulator is its own compatibility/integration project with evidence.
+
+Evidence (2026-08-20): `docs/PHASE7_REPORT.md`. GB/GBC/GBA via mGBA; NDS via melonDS 1.1; 3DS via Azahar 2126.0. No-Intro DATs for GB/GBC/NDS/3DS (`data/dat/`); per-platform routing; `tools/UiCheck` green at 38 games; melonDS + Azahar spawn-verified.
+
+## Phase 7.5 — Switch NSP (COMPLETE, keys/emulator user-supplied)
+
+New platform beyond the original roadmap. `Switch` in `GamePlatform`, seed catalog, ROM extensions (`.nsp/.xci`), title-ID identification (`SwitchRomMapper`). `SwitchAdapter` is provisioned-mode: the emulator (Ryujinx) and `prod.keys`/`title.keys` are user-supplied; launching an encrypted title without them surfaces a `notice`.
 
 ## Phase 8 — Personality
 

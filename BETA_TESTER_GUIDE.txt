@@ -1,0 +1,57 @@
+POKENEXUS BETA 2 - UPDATE INSTRUCTIONS
+====================================
+
+For anyone who already has PokeNexus installed on a Windows computer.
+This USB contains version 0.4.0-beta2, replacing 0.3.0-beta1.
+You do NOT need to uninstall the old version or delete your games.
+
+BEFORE UPDATING
+---------------
+1. Save your game and completely close PokeNexus.
+2. Close any emulator windows (mGBA, melonDS, Azahar, or Ryujinx).
+3. Plug the POKENEXUS USB drive into the computer with your older installation.
+
+INSTALL THE UPDATE
+------------------
+1. Open File Explorer and select the USB drive labeled POKENEXUS.
+2. Double-click PokeNexus-Setup.exe at the top of the USB drive.
+3. If Windows asks whether to allow changes, select Yes.
+4. When asked where to install, select the SAME folder where PokeNexus
+   was installed before. The usual location is:
+
+   C:\Users\<your Windows username>\Games\PokeNexus
+
+   If you chose a different location before, use THAT existing folder.
+   Do not install into a new folder or onto the USB drive.
+5. Let setup finish. Do not unplug the USB during the update.
+6. Open PokeNexus using your existing desktop shortcut.
+
+CHECK THAT THE UPDATE WORKED
+----------------------------
+1. Confirm the PokeNexus game menu opens.
+2. Start a game you have played before.
+3. Confirm your previous save/progress is available and your controller works.
+4. Save normally and close the game.
+
+IMPORTANT
+---------
+- The update is designed to preserve games, saves, emulator settings,
+  and controller configurations.
+- Updating the USB does NOT automatically update a computer. Run setup on
+  every computer that has the older PokeNexus installed.
+- If setup does not recognize the old installation, STOP. Do not guess at
+  another folder, uninstall PokeNexus, or delete anything.
+- If a save is missing or something fails, stop and tell Topher what happened.
+  A photo of any error message is helpful.
+
+That's it. Please report any issues to Topher.
+
+IF YOU RUN INTO A PROBLEM
+-------------------------
+You do NOT have to know how to fix it.
+1. Open ISSUE_TRACKER.txt on this USB drive.
+2. Find the next empty "PROBLEM" section and answer what you can.
+3. Press Ctrl+S to save your answers.
+4. Tell Topher what happened, or give him the USB to read.
+A picture of an error message is helpful, but not required.
+If everything works, you do not need to fill anything out.

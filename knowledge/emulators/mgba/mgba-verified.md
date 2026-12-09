@@ -12,6 +12,6 @@ mGBA 0.10.5 (latest stable at verification) is the Phase-4 approved GBA emulator
 - 7z layout: `mGBA-0.10.5-win64\mGBA.exe` inside extract root.
 
 ## Implementation
-- `src/Pokedexus.Emulators/MgbaAdapter.cs`: PackageId com.pokedexus.emulator.mgba, constants = approved manifest, `EnsureInstalledAsync` (download→verify→extract), `GetVersionAsync`, `LaunchAndWaitAsync`.
-- Registry entry: EmulatorRegistry, platform GameBoyAdvance, status Working, at %LOCALAPPDATA%\Pokedexus\emulators.json.
+- `src/PokeNexus.Emulators/MgbaAdapter.cs`: PackageId com.pokenexus.emulator.mgba, constants = approved manifest, `EnsureInstalledAsync` (download→verify→extract), `GetVersionAsync`, `LaunchAndWaitAsync`.
+- Registry entry: EmulatorRegistry, platform GameBoyAdvance, status Working, at %LOCALAPPDATA%\PokeNexus\emulators.json.
 - Harness: tools/EmulatorCheck (8 checks + real-game launch).

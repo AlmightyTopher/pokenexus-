@@ -1,4 +1,4 @@
-# Pokedexus — Product Specification
+# PokeNexus — Product Specification
 
 Status: DRAFT v0.1 (derived from Ground-Zero Master Build Directive, 2026-08-17)
 Owner: maintainer team
@@ -8,7 +8,7 @@ Document version: 1
 
 ## 1. Mission
 
-Pokedexus is a polished Pokémon game environment and launcher for Windows 10/11 x64.
+PokeNexus is a polished Pokémon game environment and launcher for Windows 10/11 x64.
 It makes the emulation layer disappear for normal users:
 
 > "I want to play Pokémon Emerald."
@@ -20,20 +20,20 @@ not:
 ## 2. User journey (target)
 
 1. User receives one installer.
-2. User installs Pokedexus.
-3. Pokedexus determines what it needs.
-4. Pokedexus securely retrieves current approved dependencies from authoritative sources.
-5. User points Pokedexus at legally owned game backups.
-6. Pokedexus identifies those games.
-7. Pokedexus retrieves metadata/artwork through configured providers.
-8. Pokedexus determines which emulators are required.
-9. Pokedexus securely retrieves and configures only those emulators.
-10. Pokedexus presents games in a Viscose-inspired carousel.
+2. User installs PokeNexus.
+3. PokeNexus determines what it needs.
+4. PokeNexus securely retrieves current approved dependencies from authoritative sources.
+5. User points PokeNexus at legally owned game backups.
+6. PokeNexus identifies those games.
+7. PokeNexus retrieves metadata/artwork through configured providers.
+8. PokeNexus determines which emulators are required.
+9. PokeNexus securely retrieves and configures only those emulators.
+10. PokeNexus presents games in a Viscose-inspired carousel.
 11. User selects a Pokémon game.
-12. Pokedexus launches it with the appropriate emulator.
-13. When the emulator closes, Pokedexus restores the previous selection/state.
-14. Pokedexus detects, notifies, downloads, installs, and recovers from updates.
-15. Pokedexus repairs dependency failures while preserving user data.
+12. PokeNexus launches it with the appropriate emulator.
+13. When the emulator closes, PokeNexus restores the previous selection/state.
+14. PokeNexus detects, notifies, downloads, installs, and recovers from updates.
+15. PokeNexus repairs dependency failures while preserving user data.
 16. Normal gameplay continues offline once required resources are local.
 
 ## 3. Architecture boundaries
@@ -92,7 +92,7 @@ No Switch support in the initial architecture.
 
 ## 7. Content policy
 
-Pokedexus ships logic, identity, trust roots, provider definitions, bootstrap logic, presentation, launcher behavior, repair logic, update logic. It does **not** ship a giant content warehouse; externally maintained resources are retrieved when appropriate. Commercial Pokémon ROMs are never distributed; users provide their own legally obtained backups, left in their chosen location (no unnecessary copying/moving).
+PokeNexus ships logic, identity, trust roots, provider definitions, bootstrap logic, presentation, launcher behavior, repair logic, update logic. It does **not** ship a giant content warehouse; externally maintained resources are retrieved when appropriate. Commercial Pokémon ROMs are never distributed; users provide their own legally obtained backups, left in their chosen location (no unnecessary copying/moving).
 
 ## 8. Provider strategy (initial)
 
@@ -103,7 +103,7 @@ Pokedexus ships logic, identity, trust roots, provider definitions, bootstrap lo
 | Pokémon species/data | PokéAPI (identities, species, generations, types, sprites where appropriate, Who's That Pokémon data) — cache appropriately |
 | Future (research only) | ScreenScraper, IGDB, others — document auth, rate limits, licensing, commercial restrictions, caching restrictions, availability risks |
 
-Provider abstraction via interfaces (`IRomIdentificationProvider`, `IGameMetadataProvider`, `IArtworkProvider`, `IPokemonDataProvider`, `IEmulatorReleaseProvider`) with replaceable implementations. Pokedexus asks "I need artwork for pokemon-emerald", never "call this GitHub URL" from twenty classes.
+Provider abstraction via interfaces (`IRomIdentificationProvider`, `IGameMetadataProvider`, `IArtworkProvider`, `IPokemonDataProvider`, `IEmulatorReleaseProvider`) with replaceable implementations. PokeNexus asks "I need artwork for pokemon-emerald", never "call this GitHub URL" from twenty classes.
 
 ## 9. Fallback strategy
 
@@ -117,16 +117,16 @@ A provider outage must never prevent an already configured game from launching.
 
 ## 10. Deployment brain
 
-- `Pokedexus-Setup.exe` = small bootstrap installer containing as little mutable installation knowledge as possible.
-- Bootstrapper responsibilities: know trusted manifest endpoints, embed public verification keys, retrieve signed deployment manifest, verify signature, interpret allowed manifest operations, download/verify approved artifacts, install, launch Pokedexus.
+- `PokeNexus-Setup.exe` = small bootstrap installer containing as little mutable installation knowledge as possible.
+- Bootstrapper responsibilities: know trusted manifest endpoints, embed public verification keys, retrieve signed deployment manifest, verify signature, interpret allowed manifest operations, download/verify approved artifacts, install, launch PokeNexus.
 - Explicitly NOT: downloading arbitrary PowerShell to execute, accepting unrestricted remote commands, blind HTTPS trust.
 
 ## 11. Signed deployment manifest
 
-Structured, signed manifest eventually describing: current Pokedexus version, download source, package hash/signature, minimum bootstrapper version, WebView2 behavior, supported platforms, emulator definitions (approved versions, official + fallback sources, expected hashes), known blocked versions, compatibility constraints, provider definitions, schema versions, migration requirements, emergency disable rules, release channels. Schema must not be prematurely locked — it follows research.
+Structured, signed manifest eventually describing: current PokeNexus version, download source, package hash/signature, minimum bootstrapper version, WebView2 behavior, supported platforms, emulator definitions (approved versions, official + fallback sources, expected hashes), known blocked versions, compatibility constraints, provider definitions, schema versions, migration requirements, emergency disable rules, release channels. Schema must not be prematurely locked — it follows research.
 
 Security model:
-- Private signing key stays under maintainer control; public verification key embedded in bootstrapper/Pokedexus.
+- Private signing key stays under maintainer control; public verification key embedded in bootstrapper/PokeNexus.
 - Download → verify signature → validate schema → validate expiration/version → act.
 - Artifacts need independent verification: trusted publisher signature AND/OR SHA-256 pinned by signed manifest.
 - **Hash mismatch is a security failure. Never automatically "accept the new hash."**
@@ -145,7 +145,7 @@ Download candidate → verify → install beside current version → run health/
 
 ## 14. Capability testing
 
-Adapters verify what Pokedexus actually needs (executable exists, binary starts, version parseable, expected CLI works, config location available, test launch args accepted, writable paths function). No destructive tests against user data. Version numbers alone are never trusted.
+Adapters verify what PokeNexus actually needs (executable exists, binary starts, version parseable, expected CLI works, config location available, test launch args accepted, writable paths function). No destructive tests against user data. Version numbers alone are never trusted.
 
 ## 15. Emulator adapters
 
@@ -175,7 +175,7 @@ Who's That Pokémon: modular (eligible set → secure/random selection → silho
 
 ## 19. Installation & updates
 
-- One file: `Pokedexus-Setup.exe` bootstrapper; contacts trusted endpoints, retrieves current signed deployment recipe, so an installer downloaded months ago still installs the current approved state.
+- One file: `PokeNexus-Setup.exe` bootstrapper; contacts trusted endpoints, retrieves current signed deployment recipe, so an installer downloaded months ago still installs the current approved state.
 - Bootstrapper self-upgrade: `v1 → manifest requires v3 → retrieve signed v3 → verify → hand off`.
 - App updates: Velopack baseline. Start → UI usable → background check → notify → user approves → download/verify → app continues usable → update ready → request restart → save state → ensure no active game session → restart → apply → migrate if required → health check → restore UI state. Never force update during active gameplay.
 
@@ -191,11 +191,11 @@ If ROM + emulator + configuration exist, no internet is required to launch. Onli
 ## 22. Visual fallback & safe mode
 
 - WebGL/WebView failure must not block game selection, launch, settings, repair, diagnostics. A fallback/simple interface path is mandatory; no "GPU issue → black screen → impossible to repair."
-- `Pokedexus.exe --safe-mode` (eventually): disable fancy WebGL, optional online work, controller automation; validate installation/catalog/emulator registry; repair WebView cache; reset visual settings; open logs; restore config backup. Repair must not require the broken component.
+- `PokeNexus.exe --safe-mode` (eventually): disable fancy WebGL, optional online work, controller automation; validate installation/catalog/emulator registry; repair WebView cache; reset visual settings; open logs; restore config backup. Repair must not require the broken component.
 
 ## 23. Diagnostics
 
-Default: no telemetry, local logs. Eventually `Create Support Bundle`: sanitized versions (Pokedexus, OS, dependencies), provider status, renderer capability, logs, config summary. Never ROM contents, save contents, secrets, unnecessary personal data.
+Default: no telemetry, local logs. Eventually `Create Support Bundle`: sanitized versions (PokeNexus, OS, dependencies), provider status, renderer capability, logs, config summary. Never ROM contents, save contents, secrets, unnecessary personal data.
 
 ## 24. Versioning
 
@@ -203,9 +203,9 @@ Semantic `MAJOR.MINOR.PATCH` for the app, plus independent schema/data versions:
 
 ## 25. Distribution definition (Definition of Distributable)
 
-Pokedexus is not distributable until this works on a clean Windows machine with no dev tools:
+PokeNexus is not distributable until this works on a clean Windows machine with no dev tools:
 
-Setup.exe → installs → bootstrapper retrieves current deployment instructions → components install → user points at legally owned ROM → identified → only required emulator retrieved/verified/configured → metadata/artwork resolve or fall back → game launches → runs → emulator closes → Pokedexus restores → update discovered → approved → installs after restart → user data survives → internet disappears → game still launches.
+Setup.exe → installs → bootstrapper retrieves current deployment instructions → components install → user points at legally owned ROM → identified → only required emulator retrieved/verified/configured → metadata/artwork resolve or fall back → game launches → runs → emulator closes → PokeNexus restores → update discovered → approved → installs after restart → user data survives → internet disappears → game still launches.
 
 ## 26. Failure acceptance tests (target)
 

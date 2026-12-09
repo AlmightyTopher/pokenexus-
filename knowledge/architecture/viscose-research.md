@@ -14,7 +14,7 @@ Viscose-carousel (github.com/Yousuf-developer/Viscose-carousel) is our visual co
 - **Claim:** Related reference: supahfunk/webgl-carousel (MIT) — recreation of alcre.co.kr carousel (Eum Ray), react-three-fiber + GSAP; useful secondary reference for the ring mechanics.
 
 ## Integration approach (Phase 5)
-- Do NOT copy the repo wholesale. Extract concept: ring layout math + shader approach; reimplement in our own frontend (`web/Pokedexus.UI`, React + Three.js), with our own deterministic navigation state (spec §5 contract).
+- Do NOT copy the repo wholesale. Extract concept: ring layout math + shader approach; reimplement in our own frontend (`web/PokeNexus.UI`, React + Three.js), with our own deterministic navigation state (spec §5 contract).
 - Fonts: Satoshi (free commercial) or other licensed font; document in IP review.
 - Sample assets: our own generated/test images; never ship their public/ content.
 - Keep the WebGL layer optional behind the visual fallback (spec §34).

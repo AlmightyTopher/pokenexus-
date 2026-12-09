@@ -23,7 +23,7 @@ mGBA 0.10.5 (2025-03-09) is current. License: **MPL-2.0** (verified via GitHub A
 - Install layout: portable .7z extraction → registry entry with exe path + version.
 - Version discovery: cannot rely on `--version` output on Windows (KNOWN BAD above). Alternative: file version resource via `FileVersionInfo` — verify in Phase 4.
 - Health check: process starts with a test ROM/config, exits cleanly — never destructive to user data.
-- Launch: `mGBA.exe -f <rom>`; wait for exit; Pokedexus restores state (Phase 4 gate).
+- Launch: `mGBA.exe -f <rom>`; wait for exit; PokeNexus restores state (Phase 4 gate).
 
 ## Status
 - KNOWN GOOD: latest version, license, release assets, positional ROM arg, `-f` fullscreen flag.

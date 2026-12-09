@@ -1,4 +1,4 @@
-# Pokedexus — Security Model
+# PokeNexus — Security Model
 
 Status: DRAFT v0.1
 Document version: 1
@@ -20,7 +20,7 @@ download manifest
 → only then act
 ```
 
-Key custody: private signing key stays under maintainer control; public key embedded in bootstrapper and Pokedexus.
+Key custody: private signing key stays under maintainer control; public key embedded in bootstrapper and PokeNexus.
 
 ## 3. Artifact verification
 

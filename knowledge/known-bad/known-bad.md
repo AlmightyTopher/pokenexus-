@@ -2,7 +2,7 @@
 
 Rules: only failures with evidence. These save future sessions from retesting.
 
-| # | What failed | Evidence | Implication for Pokedexus |
+| # | What failed | Evidence | Implication for PokeNexus |
 |---|---|---|---|
 | 1 | Ed25519 in .NET BCL (through .NET 10) — NOT available | dotnet/runtime#14741, #63174 open; onix-labs empirical check vs 10.0.1 | Use ECDSA P-256 for manifest signatures; no BouncyCastle needed |
 | 2 | mGBA `--help` / `--version` on Windows — silent (built -mwindows), looks like crash | mgba-emu/mgba#3798 (open) | Capability tests must not rely on CLI output; use FileVersionInfo/config probing |

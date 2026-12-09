@@ -1,7 +1,7 @@
 # .NET 10 — self-contained Windows deployment
 
 ## Summary
-.NET 10 is the current LTS (released 2025-11-11; latest patch 10.0.11, 2026-08-11; support until 2028-11-10). Self-contained publish is the right mode for Pokedexus (clean machines, no runtime prerequisite).
+.NET 10 is the current LTS (released 2025-11-11; latest patch 10.0.11, 2026-08-11; support until 2028-11-10). Self-contained publish is the right mode for PokeNexus (clean machines, no runtime prerequisite).
 
 ## Facts
 - **Claim:** .NET 10 LTS release schedule and support window.
@@ -23,7 +23,7 @@
 - **BLOCKER for Phase 1:** .NET 10 SDK must be installed locally (https://get.dot.net/10) before building. Installation is a normal dev-tool install, not destructive; needs user approval before proceeding.
 
 ## Integration approach
-- `Pokedexus.App` (WPF, net10.0-windows) + class libraries target net10.0.
+- `PokeNexus.App` (WPF, net10.0-windows) + class libraries target net10.0.
 - Publish self-contained win-x64 → feed into `vpk pack --packDir`.
 
 ## Status

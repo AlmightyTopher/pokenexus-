@@ -1,7 +1,7 @@
 # Signed deployment manifest — .NET cryptography primitives
 
 ## Summary
-Pokedexus signs its deployment manifest with **ECDSA P-256** using .NET BCL primitives only (no new dependencies). Ed25519 is NOT available in .NET BCL through .NET 10.
+PokeNexus signs its deployment manifest with **ECDSA P-256** using .NET BCL primitives only (no new dependencies). Ed25519 is NOT available in .NET BCL through .NET 10.
 
 ## Facts
 - **Claim:** Ed25519 is unavailable in System.Security.Cryptography in all released .NET versions through .NET 10.

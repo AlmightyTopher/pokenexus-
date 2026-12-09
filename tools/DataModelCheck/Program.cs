@@ -1,4 +1,4 @@
-using Pokedexus.Core;
+using PokeNexus.Core;
 
 var failures = new List<string>();
 void Check(bool cond, string name)
@@ -80,19 +80,46 @@ var registry = new EmulatorRegistry
 {
     Emulators =
     [
-        new(GamePlatform.GameBoyAdvance, "com.pokedexus.emulator.mgba", "0.10.4", "\"{exe}\" \"{rom}\"", DependencyStatus.Working),
-        new(GamePlatform.NintendoDS, "com.pokedexus.emulator.melonds", "0.9.5", "\"{exe}\" \"{rom}\"", DependencyStatus.Unverified),
+        new(GamePlatform.GameBoyAdvance, "com.pokenexus.emulator.mgba", "0.10.4", "\"{exe}\" \"{rom}\"", DependencyStatus.Working),
+        new(GamePlatform.NintendoDS, "com.pokenexus.emulator.melonds", "0.9.5", "\"{exe}\" \"{rom}\"", DependencyStatus.Unverified),
     ],
 };
 var regPath = Path.Combine(dir, "registry.json");
 var regStore = new JsonStore<EmulatorRegistry>(1);
 regStore.Save(regPath, registry);
 var regBack = regStore.Load(regPath);
-Check(regBack.Data.For(GamePlatform.GameBoyAdvance)!.PackageId == "com.pokedexus.emulator.mgba" && regBack.Data.For(GamePlatform.GameBoyAdvance)!.Status == DependencyStatus.Working, "Emulator registry lookup + status enum round trip");
+Check(regBack.Data.For(GamePlatform.GameBoyAdvance)!.PackageId == "com.pokenexus.emulator.mgba" && regBack.Data.For(GamePlatform.GameBoyAdvance)!.Status == DependencyStatus.Working, "Emulator registry lookup + status enum round trip");
 Check(regBack.Data.For(GamePlatform.Nintendo3DS) is null, "Registry lookup misses absent platform");
 
 var regRaw = File.ReadAllText(regPath);
 Check(regRaw.Contains("\"Working\"") && regRaw.Contains("\"Unverified\""), "Dependency statuses serialized as stable strings");
+
+// Duplicate-launch protection: only one request may enter while busy, and a
+// release must allow the next one. The concurrent case models key-repeat,
+// held gamepad A, or rapid clicks arriving on top of each other.
+var gate = new LaunchGate();
+Check(gate.TryEnter(), "LaunchGate: first launch request enters");
+Check(!gate.TryEnter(), "LaunchGate: duplicate launch request rejected while busy");
+gate.Exit();
+Check(gate.TryEnter(), "LaunchGate: next launch allowed after release");
+gate.Exit();
+
+var entered = 0;
+var contended = new LaunchGate();
+Parallel.For(0, 200, _ => { if (contended.TryEnter()) Interlocked.Increment(ref entered); });
+Check(entered == 1, $"LaunchGate: exactly one of 200 concurrent launches enters (got {entered})");
+
+// Feature toggles: defaults are all on; TrySet accepts known keys and rejects
+// unknown ones without touching the settings.
+var defaults = AppSettings.FactoryDefaults();
+Check(
+    defaults.Music && defaults.WhosThatPokemon && defaults.UpdateNotices && defaults.Notices
+    && defaults.ControllerPrompt && defaults.RestoreLastGame && defaults.Intro,
+    "AppSettings: factory defaults are all enabled");
+defaults.TrySet("music", false);
+Check(!defaults.Music, "AppSettings: TrySet applies a known key");
+Check(!defaults.TrySet("does-not-exist", true), "AppSettings: TrySet rejects an unknown key");
+Check(defaults.WhosThatPokemon, "AppSettings: rejected key left the other toggles untouched");
 
 Console.WriteLine();
 if (failures.Count > 0)

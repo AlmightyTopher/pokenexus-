@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Status: Phase 0 research complete (2026-08-17) — licenses verified via GitHub API / official sources. This file is the single register of third-party software, data, and visual concepts used by or retrieved by Pokedexus.
+Status: Phase 0 research complete (2026-08-17) — licenses verified via GitHub API / official sources. This file is the single register of third-party software, data, and visual concepts used by or retrieved by PokeNexus.
 
 Full legal/licensing analysis: `docs/IP_REVIEW.md` and `knowledge/licensing/`.
 

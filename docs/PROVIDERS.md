@@ -1,4 +1,4 @@
-# Pokedexus — Provider Strategy
+# PokeNexus — Provider Strategy
 
 Status: DRAFT v0.1
 Document version: 1
@@ -15,7 +15,7 @@ IPokemonDataProvider          // species/facts (cache-first)
 IEmulatorReleaseProvider      // approved emulator artifacts
 ```
 
-Pokedexus asks "I need artwork for pokemon-emerald." Not "call this GitHub URL" from twenty classes.
+PokeNexus asks "I need artwork for pokemon-emerald." Not "call this GitHub URL" from twenty classes.
 
 ## 2. Initial providers
 

@@ -1,4 +1,4 @@
-# Pokedexus — Update Model
+# PokeNexus — Update Model
 
 Status: DRAFT v0.1
 Document version: 1

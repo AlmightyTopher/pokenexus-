@@ -11,7 +11,7 @@ user ROM file ──SHA1──> LibretroRomIdentificationProvider ──index─
                           └─ index built from real libretro-database GBA DAT
 ```
 
-- `src/Pokedexus.Providers` (new project, net10.0, zero packages):
+- `src/PokeNexus.Providers` (new project, net10.0, zero packages):
   - `Libretro/DatParser.cs` — clrmamepro DAT parser (regex, line-based)
   - `Libretro/LibretroRomIdentificationProvider.cs` — `IRomIdentificationProvider` impl; SHA1 → GameId index; canonical-name mapping table (token-based, Pokémon-marker-gated, spinoff-filtered)
   - `Libretro/FileHash.cs` — SHA-1 of file (BCL)
@@ -52,7 +52,7 @@ No real ROM exists on this machine, so the final link (a genuine ROM's bytes →
 - DAT `game` blocks put `name` on its own line after `game (`; rom lines carry `serial` after `sha1` — regex must not require the closing paren immediately after sha1.
 
 ## Deliverables
-- `src/Pokedexus.Providers/` (parser, provider, hash)
+- `src/PokeNexus.Providers/` (parser, provider, hash)
 - `data/dat/Nintendo - Game Boy Advance.dat` (test artifact, CC BY-SA 4.0)
 - `tools/IdentificationCheck/` (14-assert harness, exit 0)
 - `docs/PHASE3_REPORT.md` (this file); knowledge updated

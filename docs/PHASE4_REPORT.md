@@ -5,10 +5,10 @@ Goal (ROADMAP): dependency manifest → retrieve approved mGBA → verify → in
 
 ## The path (as built)
 
-- `src/Pokedexus.Emulators` (new project, net10.0, zero packages):
+- `src/PokeNexus.Emulators` (new project, net10.0, zero packages):
   - `MgbaAdapter` — pinned mGBA 0.10.5: retrieve from official GitHub release, SHA256-verify, extract (.7z via 7zr; zip via BCL), capability check (`--version`), launch-and-wait (`LaunchAndWaitAsync(exe, romPath, ct)` → exit code)
 - `tools/EmulatorCheck` — 8 checks + real-game launch
-- Registry: `%LOCALAPPDATA%\Pokedexus\emulators.json` via `JsonStore<EmulatorRegistry>` (status `Working`)
+- Registry: `%LOCALAPPDATA%\PokeNexus\emulators.json` via `JsonStore<EmulatorRegistry>` (status `Working`)
 
 ## Verification (EmulatorCheck, ALL CHECKS PASSED)
 
@@ -47,10 +47,10 @@ Pokemon - Emerald Version (USA, Europe).gba  (user's own ROM, No-Intro named)
 - mGBA releases publish only `.exe` installer + `.7z`; no `.zip` → 7zr required (BCL has no 7z support).
 
 ## Deliverables
-- `src/Pokedexus.Emulators/` (MgbaAdapter; zero packages)
+- `src/PokeNexus.Emulators/` (MgbaAdapter; zero packages)
 - `tools/EmulatorCheck/` (8 checks + real-game launch, exit 0)
 - `dependencies/mgba/0.10.5/` + `dependencies/7zr/7zr.exe` (untracked, gitignored build deps)
-- Registry: `%LOCALAPPDATA%\Pokedexus\emulators.json` (mGBA, Working)
+- Registry: `%LOCALAPPDATA%\PokeNexus\emulators.json` (mGBA, Working)
 - `data/test-roms/` (gitignored): gba/ 5 ROMs + Emerald extracted; nds/ DS pack; Zelda zip
 
 ## Next phase

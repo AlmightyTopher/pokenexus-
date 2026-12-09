@@ -1,4 +1,4 @@
-# Pokedexus — Research Log
+# PokeNexus — Research Log
 
 Status: ACTIVE — Phase 0
 Format: one entry per research session; detailed findings live in `knowledge/`.
@@ -31,7 +31,7 @@ Research discipline (per directive §54): every research task answers — what d
 - OS: Windows NT 10.0.26200 (Windows 11)
 - Git: 2.55.0.windows.3
 - dotnet SDK: 8.0.424 only (**.NET 10 SDK NOT installed locally** — required for Phase 1; install or note as blocker)
-- Working root: D:\Pokedexus (git repo, branch main, no commits yet)
+- Working root: D:\PokeNexus (git repo, branch main, no commits yet)
 
 **Known-good / known-bad:** `knowledge/known-good/known-good.md` (12 entries), `knowledge/known-bad/known-bad.md` (7 entries).
 **Compatibility matrix:** `knowledge/compatibility/matrix.json` (11 entries).

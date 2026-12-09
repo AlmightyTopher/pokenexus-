@@ -1,7 +1,7 @@
 # Velopack — install/update lifecycle
 
 ## Summary
-Velopack is the baseline installer/updater for Pokedexus (MIT license). Latest: 1.2.110-ge826545 (2026-07-16); stable 1.2.0 (2026-06-03).
+Velopack is the baseline installer/updater for PokeNexus (MIT license). Latest: 1.2.110-ge826545 (2026-07-16); stable 1.2.0 (2026-06-03).
 
 ## Facts
 - **Claim:** `vpk pack` produces a complete release set.
@@ -15,7 +15,7 @@ Velopack is the baseline installer/updater for Pokedexus (MIT license). Latest: 
   - Source: https://docs.velopack.io/integrating/update-sources
 - **Claim:** Feed hashes are SHA1 and are download-integrity checks, NOT security.
   - Maintainer statement (velopack#105): "the hash in the releases.json is not a security measure"; MITM/compromised-host scenarios require signing the feed or a custom IUpdateSource verifying signatures.
-  - **Implication for Pokedexus:** Velopack handles mechanics; our OWN signed deployment manifest (ECDSA P-256, see knowledge/security/) is the security layer. Optionally later: custom IUpdateSource + BCL signature verify (no BouncyCastle needed with ECDSA).
+  - **Implication for PokeNexus:** Velopack handles mechanics; our OWN signed deployment manifest (ECDSA P-256, see knowledge/security/) is the security layer. Optionally later: custom IUpdateSource + BCL signature verify (no BouncyCastle needed with ECDSA).
 - **Claim:** Code signing on Windows goes through `signtool.exe`, invoked by vpk; Azure Trusted Signing supported (`--azureTrustedSignFile`); classic cert path: pass sign params minus the 'sign' command.
   - Source: https://docs.velopack.io/packaging/signing
 

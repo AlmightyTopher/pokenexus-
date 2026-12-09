@@ -1,4 +1,4 @@
-# Pokedexus — Architecture
+# PokeNexus — Architecture
 
 Status: DRAFT v0.1
 Document version: 1
@@ -36,15 +36,15 @@ WPF / .NET 10. Suggested project split (do not multiply without justification):
 
 | Project | Responsibility |
 |---|---|
-| `Pokedexus.Core` | Canonical game identity, catalog/state, persistence, migrations, provider interfaces, dependency model, launcher orchestration, updater engine, repair engine, security (manifest verification) |
-| `Pokedexus.Emulators` | `MgbaAdapter`, `MelonDsAdapter`, `AzaharAdapter`; emulator registry; capability testing; transactional install/update of emulators |
-| `Pokedexus.Providers` | Libretro ROM identification, Libretro artwork, PokéAPI; caching; fallback chains; provider registry |
-| `Pokedexus.App` | WPF shell: window, WebView2 host, safe-mode CLI, diagnostics, simple fallback UI |
-| `Pokedexus.Bootstrap` | Bootstrapper (own self-contained app): manifest retrieval/verification, artifact download/verify, install, handoff |
+| `PokeNexus.Core` | Canonical game identity, catalog/state, persistence, migrations, provider interfaces, dependency model, launcher orchestration, updater engine, repair engine, security (manifest verification) |
+| `PokeNexus.Emulators` | `MgbaAdapter`, `MelonDsAdapter`, `AzaharAdapter`; emulator registry; capability testing; transactional install/update of emulators |
+| `PokeNexus.Providers` | Libretro ROM identification, Libretro artwork, PokéAPI; caching; fallback chains; provider registry |
+| `PokeNexus.App` | WPF shell: window, WebView2 host, safe-mode CLI, diagnostics, simple fallback UI |
+| `PokeNexus.Bootstrap` | Bootstrapper (own self-contained app): manifest retrieval/verification, artifact download/verify, install, handoff |
 
 ## 3. Visual engine (presentation owner)
 
-WebView2 Evergreen hosting local static frontend (`web/Pokedexus.UI`: React/Three.js, Viscose-derived carousel). Communication via a defined C# ↔ JS message bridge (to be designed in Phase 5; research recorded in `knowledge/webview2/`). The bridge carries deterministic navigation state; input (controller/keyboard/pointer) maps to one navigation state, never per-mechanism state.
+WebView2 Evergreen hosting local static frontend (`web/PokeNexus.UI`: React/Three.js, Viscose-derived carousel). Communication via a defined C# ↔ JS message bridge (to be designed in Phase 5; research recorded in `knowledge/webview2/`). The bridge carries deterministic navigation state; input (controller/keyboard/pointer) maps to one navigation state, never per-mechanism state.
 
 Visual fallback: a simple native path (list + launch) must exist so GPU/WebView failures never strand the user (see spec §22).
 
@@ -64,7 +64,7 @@ Visual fallback: a simple native path (list + launch) must exist so GPU/WebView 
 
 ## 6. Deployment & update
 
-- `Pokedexus-Setup.exe` bootstrapper: embedded public keys + trusted manifest endpoints only; retrieves signed deployment manifest; verifies; downloads/verifies artifacts; installs; launches.
+- `PokeNexus-Setup.exe` bootstrapper: embedded public keys + trusted manifest endpoints only; retrieves signed deployment manifest; verifies; downloads/verifies artifacts; installs; launches.
 - Signed deployment manifest = small current decision set (approved versions, sources, hashes, compat, schema versions, blocked versions, channels).
 - Maintainer knowledge base = large historical reasoning corpus; manifest is *produced from* it, never shipped with it.
 - Velopack for installed-app updates; updates never forced during gameplay; persistent state preserved; `applicationVersion` independent of schema versions.

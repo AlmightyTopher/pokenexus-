@@ -8,11 +8,11 @@ Verified on this machine (win-x64, .NET 10.0.400, vpk 1.2.0, Velopack NuGet 1.2.
 dotnet tool install -g vpk
 
 # pack (must bump --packVersion or clear feed first)
-vpk pack --packId com.pokedexus.app --packVersion 0.1.0 --packDir <publish-dir> --mainExe Pokedexus.App.exe --outputDir D:\Pokedexus\feed
+vpk pack --packId com.pokenexus.app --packVersion 0.1.0 --packDir <publish-dir> --mainExe PokeNexus.App.exe --outputDir D:\PokeNexus\feed
 
 # silent install / uninstall
 Setup.exe --silent
-"<root>\Update.exe" --uninstall --silent     # root = %LOCALAPPDATA%\com.pokedexus.app (per-user)
+"<root>\Update.exe" --uninstall --silent     # root = %LOCALAPPDATA%\com.pokenexus.app (per-user)
 ```
 - Feed artifacts: `{id}-{ver}-full.nupkg`, `-delta.nupkg` (auto, when same channel), `-win-Portable.zip`, `-win-Setup.exe`, `releases.win.json`, `assets.win.json`, `RELEASES`.
 - Feed channel is RID-derived (`win`), NOT "stable" — UpdateManager requests `releases.win.json` by default on Windows.
@@ -23,11 +23,11 @@ Setup.exe --silent
 - UpdateManager is NOT IDisposable in 1.2.0 (no `using`).
 
 ## Launch/update choreography (verified)
-- Root exe in install dir is a proxy stub → `Update.exe start -- <args>` → launches `current\Pokedexus.App.exe`; stub exits 0 immediately. App liveness must be checked on the `current\` process.
+- Root exe in install dir is a proxy stub → `Update.exe start -- <args>` → launches `current\PokeNexus.App.exe`; stub exits 0 immediately. App liveness must be checked on the `current\` process.
 - Installer first-run launch arg: `--veloapp-install <ver>`.
 - Update apply: old app relaunched as `--veloapp-obsolete <oldver>`, then after swap the new app restarts as `--veloapp-updated <newver>`.
 - `sq.version` (XML) in `current\` reports installed version — reliable check.
-- Logs: `%LOCALAPPDATA%\velopack\velopack_com.pokedexus.app.log`.
+- Logs: `%LOCALAPPDATA%\velopack\velopack_com.pokenexus.app.log`.
 
 ## Gotchas (all hit in Phase 1)
 - **Local directory feed path is unreliable on Windows**: download → `.partial` → `FileNotFoundException` at `ZipPackage` ("Failed to extract new Update.exe"). Use a plain HTTP(S) feed (any static host). SimpleWebSource appends `?arch=&os=&rid=&id=&localVersion=` — static hosts must tolerate query strings (they do).

@@ -1,11 +1,11 @@
-# Pokedexus — Distribution Model
+# PokeNexus — Distribution Model
 
 Status: DRAFT v0.1
 Document version: 1
 
 ## 1. Distribution shape
 
-One file: `Pokedexus-Setup.exe` — a **bootstrapper**, not a content-packed installer.
+One file: `PokeNexus-Setup.exe` — a **bootstrapper**, not a content-packed installer.
 
 Bootstrapper permanent responsibilities:
 
@@ -17,7 +17,7 @@ Bootstrapper permanent responsibilities:
 - download approved artifacts
 - verify artifacts
 - perform installation
-- launch Pokedexus
+- launch PokeNexus
 
 Bootstrapper explicitly must NOT:
 

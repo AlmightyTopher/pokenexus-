@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.4.0-beta2</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyName>PokeNexus</AssemblyName>
+    <RootNamespace>PokeNexus.App</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="PokeNexus.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PokeNexus.Core\PokeNexus.Core.csproj" />
+    <ProjectReference Include="..\PokeNexus.Emulators\PokeNexus.Emulators.csproj" />
+    <ProjectReference Include="..\PokeNexus.Providers\PokeNexus.Providers.csproj" />
+  </ItemGroup>
+
+  <!-- Rebuild the ring UI only when its sources are newer than dist/index.html -->
+  <Target Name="BuildUI" BeforeTargets="BeforeBuild"
+          Inputs="$(MSBuildProjectDirectory)\..\..\web\PokeNexus.UI\package.json;
+                  $(MSBuildProjectDirectory)\..\..\web\PokeNexus.UI\vite.config.js;
+                  $(MSBuildProjectDirectory)\..\..\web\PokeNexus.UI\index.html;
+                  $(MSBuildProjectDirectory)\..\..\web\PokeNexus.UI\src\**\*;
+                  $(MSBuildProjectDirectory)\..\..\web\PokeNexus.UI\public\**\*"
+          Outputs="$(MSBuildProjectDirectory)\..\..\web\PokeNexus.UI\dist\index.html">
+    <Exec Command="cmd /c &quot;npm run build&quot;" WorkingDirectory="$(MSBuildProjectDirectory)\..\..\web\PokeNexus.UI" />
+  </Target>
+
+  <!-- Ship the built UI next to the exe; falls back to repo-relative path at runtime -->
+  <Target Name="CopyUI" AfterTargets="Build">
+    <Exec Command="xcopy /E /I /Y &quot;$(MSBuildProjectDirectory)\..\..\web\PokeNexus.UI\dist&quot; &quot;$(OutputPath)ui&quot;" />
+  </Target>
+
+</Project>
